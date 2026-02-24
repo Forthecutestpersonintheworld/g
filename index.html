@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tặng Châu trước khi ngủ 🌸</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: black;
+}
+
+/* ===== CAMERA WRAPPER ===== */
+#camera {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  transform: scale(1);
+  transition: transform 6s ease;
+}
+
+.zoomed {
+  transform: scale(1.08); /* zoom nhẹ điện ảnh */
+}
+
+/* ===== SKY ===== */
+#sky {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at bottom, #0b0f2a 0%, #000 70%);
+  overflow: hidden;
+  transition: filter 3s ease;
+}
+
+#nebula {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(120,0,255,0.25), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(0,120,255,0.25), transparent 40%);
+  animation: drift 60s linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translate(-10%, -10%) rotate(0deg); }
+  to   { transform: translate(-20%, -20%) rotate(360deg); }
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; transform: scale(1); }
+  to   { opacity: 1; transform: scale(1.6); }
+}
+
+.cinematic {
+  filter: brightness(2) saturate(1.8);
+}
+
+/* ===== LIGHT FOG ===== */
+#lightFog {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center,
+    rgba(150,100,255,0.5),
+    rgba(0,0,0,0.85));
+  opacity: 0;
+  transition: opacity 3s ease;
+  pointer-events: none;
+}
+
+/* ===== PERSON CENTER ===== */
+#person {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 360px;
+  max-width: 85vw;
+  border-radius: 40px;
+  box-shadow: 0 0 60px rgba(120,100,255,0.5);
+  cursor: pointer;
+  transition: all 1.5s ease;
+  z-index: 10;
+}
+
+.aura {
+  animation: auraPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes auraPulse {
+  from {
+    box-shadow:
+      0 0 80px rgba(120,100,255,0.7),
+      0 0 160px rgba(80,150,255,0.6);
+  }
+  to {
+    box-shadow:
+      0 0 150px rgba(180,120,255,1),
+      0 0 260px rgba(100,180,255,0.9);
+  }
+}
+
+.sway {
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from { transform: translate(-50%, -50%) rotate(-3deg) translateY(0px); }
+  to   { transform: translate(-50%, -50%) rotate(3deg) translateY(-18px); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="camera">
+  <div id="sky">
+    <div id="nebula"></div>
+  </div>
+
+  <div id="lightFog"></div>
+
+  <img id="person" src="2.png">
+</div>
+
+<audio id="music" src="1.mp3"></audio>
+
+<script>
+const camera = document.getElementById("camera");
+const sky = document.getElementById("sky");
+const person = document.getElementById("person");
+const audio = document.getElementById("music");
+const lightFog = document.getElementById("lightFog");
+
+/* Tạo sao */
+for (let i = 0; i < 250; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  let size = Math.random() * 3;
+  star.style.width = star.style.height = size + "px";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.animationDuration = (Math.random() * 5 + 3) + "s";
+  star.style.opacity = Math.random();
+  sky.appendChild(star);
+}
+
+let started = false;
+
+person.addEventListener("click", () => {
+
+  if (started) return;
+  started = true;
+
+  /* Fade in music */
+  audio.volume = 0;
+  audio.play();
+  let fade = setInterval(() => {
+    if (audio.volume < 0.95) {
+      audio.volume += 0.02;
+    } else {
+      clearInterval(fade);
+    }
+  }, 100);
+
+  /* Cinematic effects */
+  camera.classList.add("zoomed");
+  sky.classList.add("cinematic");
+  person.classList.add("sway");
+  person.classList.add("aura");
+  lightFog.style.opacity = "1";
+
+  /* Star burst */
+  for (let i = 0; i < 180; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.width = star.style.height = Math.random() * 4 + "px";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.animationDuration = (Math.random() * 3 + 1) + "s";
+    sky.appendChild(star);
+  }
+
+});
+</script>
+
+</body>
+</html>
